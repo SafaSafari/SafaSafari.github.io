@@ -10,6 +10,7 @@ const posts = defineCollection({
     date: z.coerce.date(),
     lang: z.enum(['en', 'fa']).default('en'),
     translation: z.string().optional(), // id of the same post in the other language
+    ai: z.string().optional(), // how AI was used, shown under the title
     draft: z.boolean().default(false),
   }),
 });

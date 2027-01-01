@@ -2,6 +2,7 @@
 title: Writing a first-person shooter for a soldering iron
 description: A raycaster in under 11 KB for the CH571 RISC-V chip in a USB-C soldering iron, with a 128×32 screen and two buttons.
 date: 2027-01-01T07:00:00Z
+ai: I made this project with help from AI (Claude), including the game code and this write-up.
 ---
 
 My USB-C soldering iron has a 60 MHz RISC-V microcontroller, a 128×32 OLED, two buttons and a motion sensor. That is a game console with an unusual accessory, so I wrote SOOM for it.

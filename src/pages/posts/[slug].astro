@@ -7,7 +7,7 @@ export async function getStaticPaths() {
   return (await getPosts()).map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
 const { post } = Astro.props;
-const { title, description, date, lang, translation } = post.data;
+const { title, description, date, lang, translation, ai } = post.data;
 const { Content, headings } = await render(post);
 const fa = lang === 'fa';
 const other = fa ? 'en' : 'fa';
@@ -20,6 +20,7 @@ const other = fa ? 'en' : 'fa';
         <h1>{title}</h1>
         <time datetime={date.toISOString()}>{formatDate(date, lang)}</time>
         {translation && <p class="soft"><a href={`/posts/${translation}/`} lang={other}>{fa ? 'Read in English' : 'نسخهٔ فارسی'}</a></p>}
+        {ai && <p class="soft">{ai}</p>}
         <details class="toc"><summary>{fa ? 'فهرست' : 'Contents'}</summary>
           <ul>{headings.filter((h) => h.depth === 2).map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
         </details>

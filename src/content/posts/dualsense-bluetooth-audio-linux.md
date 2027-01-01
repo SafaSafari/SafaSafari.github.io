@@ -2,6 +2,7 @@
 title: DualSense speaker, mic and haptics over Bluetooth on Linux
 description: Why the controller's audio disappears without a cable, and how a seven-line kernel patch plus vDS Mango brings it back.
 date: 2027-01-01T06:00:00Z
+ai: I did this setup with help from AI (Claude), which also helped write this post. The kernel patch and vDS Mango are by M0n7y5.
 ---
 
 Plug a DualSense into a Linux machine with USB and it shows up as a sound card: speaker, microphone, headphone jack and the haptic motors. Connect it over Bluetooth and all of that disappears. Only the input device remains.
