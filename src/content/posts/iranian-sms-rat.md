@@ -86,7 +86,8 @@ Very little. The app opens a WebView on a public 1980s nostalgia website, and th
 
 1. Turn on airplane mode. Because of offline mode, disabling Wi-Fi and data is not enough.
 2. Open Settings, then Apps, and uninstall it from there. It may be missing from the launcher but it is still in this list.
-3. From a **different** device, end unknown sessions in your messengers and change your passwords.
-4. Call your bank and check recent transactions.
+3. Check which apps can read your SMS: Settings, then Privacy, Permission manager, SMS. The names vary between phones, and searching Settings for "permission manager" usually finds it. Only your messaging app and a few apps you know should be allowed. Remove the permission from anything else, and uninstall it if you do not recognise it. This also helps when you are not sure which app is the malicious one.
+4. From a **different** device, end unknown sessions in your messengers and change your passwords.
+5. Call your bank and check recent transactions.
 
 If you run a service, do not let SMS be the only factor. An authenticator app, a passkey or biometric confirmation on a known device breaks this whole attack.
