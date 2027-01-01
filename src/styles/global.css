@@ -73,3 +73,6 @@ th, td { text-align: start; vertical-align: top; padding: .5rem .8rem .5rem 0; b
 [dir='rtl'] th, [dir='rtl'] td { padding: .5rem 0 .5rem .8rem; }
 .photo { display: block; width: 100%; height: auto; margin: 1.5rem 0 2rem; }
 @media (prefers-color-scheme: dark) { .astro-code, .astro-code span { color: var(--shiki-dark) !important; } }
+
+/* show code exactly as typed: != must not turn into ≠ */
+code, pre { font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga" 0; }
