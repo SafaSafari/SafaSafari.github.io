@@ -17,6 +17,8 @@ The firmware fixes the Pico's side of the wiring. The chip's side is the usual l
 
 ![Wiring: GP1 to CS, GP2 to CLK, GP3 to DI, GP4 to DO, plus ground and 3.3 V](/img/pico-flash-wiring.png)
 
+I soldered the wires directly on the motherboard and left the chip in place. An SOIC-8 test clip does the same job without soldering, if you have one.
+
 Before connecting anything:
 
 - **Unplug the charger and disconnect the laptop's battery.**
