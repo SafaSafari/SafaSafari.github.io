@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Band from '../../lib/Band.astro';
 import { getPosts, formatDate } from '../../lib/posts';
+import { postSchema } from '../../lib/schema';
 export async function getStaticPaths() {
   return (await getPosts()).map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
@@ -12,7 +13,7 @@ const { Content, headings } = await render(post);
 const fa = lang === 'fa';
 const other = fa ? 'en' : 'fa';
 ---
-<Base title={`${title} | Safa Safari`} {description} {lang} article alternate={translation ? { lang: other, href: `/posts/${translation}/` } : undefined}>
+<Base schema={postSchema(post.id, post.data)} markdown={`/posts/${post.id}.md`} title={`${title} | Safa Safari`} {description} {lang} article alternate={translation ? { lang: other, href: `/posts/${translation}/` } : undefined}>
   <main dir={fa ? 'rtl' : 'ltr'}>
     <div class="post-band"><div class="wrap"><Band body={post.body ?? ''} links label={fa ? 'نقشهٔ پست' : 'Post map'} /></div></div>
     <article class="wrap">

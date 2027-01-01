@@ -2,9 +2,10 @@
 import Base from '../layouts/Base.astro';
 import Band from '../lib/Band.astro';
 import { getPosts, formatDate } from '../lib/posts';
+import { homeSchema } from '../lib/schema';
 const posts = (await getPosts()).filter((p) => p.data.lang === 'en');
 ---
-<Base title="Safa Safari, reverse engineer" description="Reverse engineer working on Android apps and native binaries. Best of Nation and 4th place in Cyber Security at WorldSkills Shanghai 2026.">
+<Base schema={homeSchema} title="Safa Safari, reverse engineer" description="Reverse engineer working on Android apps and native binaries. Best of Nation and 4th place in Cyber Security at WorldSkills Shanghai 2026.">
   <main class="wrap">
     <section class="intro">
       <h1>Safa Safari</h1>

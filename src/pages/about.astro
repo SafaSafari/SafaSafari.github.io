@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
+import { aboutSchema } from '../lib/schema';
 ---
-<Base title="About | Safa Safari" description="Hasan (Safa) Safari, reverse engineer, software developer and network engineer in Tehran.">
+<Base schema={aboutSchema} title="About | Safa Safari" description="Hasan (Safa) Safari, reverse engineer, software developer and network engineer in Tehran.">
   <main class="wrap about">
     <h1>About</h1>
     <img class="photo" src="/safa.jpg" alt="Safa Safari holding the Medal for Excellence and Best of Nation medals from WorldSkills Shanghai 2026" width="1408" height="939" />

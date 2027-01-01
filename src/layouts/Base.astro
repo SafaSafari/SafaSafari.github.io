@@ -5,8 +5,8 @@ import '@fontsource-variable/source-serif-4/wght-italic.css';
 import '@fontsource-variable/vazirmatn/index.css';
 import '@fontsource/iosevka/400.css';
 import '../styles/global.css';
-interface Props { title: string; description: string; lang?: string; article?: boolean; alternate?: { lang: string; href: string } }
-const { title, description, lang = 'en', article = false, alternate } = Astro.props;
+interface Props { title: string; description: string; lang?: string; article?: boolean; alternate?: { lang: string; href: string }; schema?: object; markdown?: string }
+const { title, description, lang = 'en', article = false, alternate, schema, markdown } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site);
 const here = (p: string) => (Astro.url.pathname === p ? 'page' : undefined);
 ---
@@ -20,6 +20,8 @@ const here = (p: string) => (Astro.url.pathname === p ? 'page' : undefined);
     <link rel="canonical" href={url} />
     {alternate && <link rel="alternate" hreflang={alternate.lang} href={new URL(alternate.href, Astro.site)} />}
     <link rel="alternate" type="application/rss+xml" title="Safa Safari" href="/rss.xml" />
+    {markdown && <link rel="alternate" type="text/markdown" href={markdown} />}
+    {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />}
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:title" content={title} />
