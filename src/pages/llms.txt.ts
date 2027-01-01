@@ -24,6 +24,10 @@ ${list('fa')}
 - [jiagu_unpacker](https://github.com/SafaSafari/jiagu_unpacker): Recovers original DEX files from APKs packed with the open-source Jiagu packer
 - [bypass_libpairipcore](https://github.com/SafaSafari/bypass_libpairipcore): Notes and a script on the tamper and signature checks in libpairipcore
 - [electrodar](https://github.com/SafaSafari/electrodar): Extracts WireGuard configurations from two Iranian gaming services
+- [hp-bios-setup](https://github.com/SafaSafari/hp-bios-setup): Shows and edits all 4329 BIOS settings of the HP Victus 15-fa0xxx
+- [barracuda-x-linux](https://github.com/SafaSafari/barracuda-x-linux): Changes a Razer Barracuda X's game mode and equalizer from Linux
+- [bbb-downloader](https://github.com/SafaSafari/bbb-downloader): Saves BigBlueButton class recordings for offline viewing
+- [adobe-connect-reconstruct](https://github.com/SafaSafari/adobe-connect-reconstruct): Turns the raw files of an Adobe Connect recording into one video
 
 ## More
 
