@@ -26,7 +26,8 @@ const here = (p: string) => (Astro.url.pathname === p ? 'page' : undefined);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />
     <meta property="og:type" content={article ? 'article' : 'website'} />
-    <meta name="twitter:card" content="summary" />
+    {!article && <meta property="og:image" content={new URL('/safa.jpg', Astro.site)} />}
+    <meta name="twitter:card" content={article ? 'summary' : 'summary_large_image'} />
     <meta name="twitter:site" content="@SafaSafari3" />
   </head>
   <body id="top">

@@ -71,6 +71,5 @@ table { border-collapse: collapse; width: 100%; font: 400 1rem/1.45 var(--sans);
 th, td { text-align: start; vertical-align: top; padding: .5rem .8rem .5rem 0; border-bottom: 1px solid var(--line); }
 [dir='rtl'] { line-height: 1.95; } [dir='rtl'] h1, [dir='rtl'] h2 { letter-spacing: 0; line-height: 1.45; }
 [dir='rtl'] th, [dir='rtl'] td { padding: .5rem 0 .5rem .8rem; }
-.portrait { float: inline-end; width: 9rem; height: 9rem; object-fit: cover; margin: .4rem 0 1rem 1.5rem; }
+.photo { display: block; width: 100%; height: auto; margin: 1.5rem 0 2rem; }
 @media (prefers-color-scheme: dark) { .astro-code, .astro-code span { color: var(--shiki-dark) !important; } }
-@media (max-width: 30rem) { .portrait { width: 6rem; height: 6rem; } }
