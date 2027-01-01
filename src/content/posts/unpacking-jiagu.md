@@ -2,6 +2,7 @@
 title: Unpacking Jiagu without running the app
 description: The file format of an open-source Android packer, and why a static script is enough to recover every DEX.
 date: 2027-01-01T08:00:00Z
+ai: Research and tooling are my own. AI (Claude) helped write this post.
 ---
 
 While analysing [an Android RAT](/posts/iranian-sms-rat/) I hit a packer I had no tool for. It turned out to be based on [Frezrik/Jiagu](https://github.com/Frezrik/Jiagu), an open-source project. "Jiagu" just means hardening in Chinese, so do not confuse it with the commercial packers that carry the same word in their name.

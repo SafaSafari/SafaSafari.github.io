@@ -2,6 +2,7 @@
 title: Inside an Android RAT sold as a service in Iran
 description: A packed Basic4Android RAT that reads bank SMS, steals Rubika login codes, looks for 50+ crypto apps and keeps working over SMS when the victim goes offline.
 date: 2027-01-01T09:00:00Z
+ai: Research and tooling are my own. AI (Claude) helped write this post.
 translation: iranian-sms-rat-fa
 ---
 
