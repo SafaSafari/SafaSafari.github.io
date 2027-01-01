@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import Band from '../lib/Band.astro';
+import { getPosts, formatDate } from '../lib/posts';
+const posts = (await getPosts()).filter((p) => p.data.lang === 'en');
+---
+<Base title="Safa Safari, reverse engineer" description="Reverse engineer working on Android apps and native binaries. 4th place in Cyber Security at WorldSkills Shanghai 2026.">
+  <main class="wrap">
+    <section class="intro">
+      <h1>Safa Safari</h1>
+      <p>I reverse engineer Android apps and native binaries, and build networking and security tools.</p>
+      <p>I placed 4th in Cyber Security at WorldSkills Shanghai 2026 with Team Iran, after winning gold at Iran’s national competition. <a href="/about/">More about me</a></p>
+    </section>
+    <section id="writing">
+      <h2>Writing</h2>
+      <p class="key soft"><span><i class="prose"></i>Text</span><span><i class="code"></i>Code</span><span><i class="table"></i>Table</span><span><i class="image"></i>Image</span></p>
+      <ul class="plain posts">
+        {posts.map((p) => (
+          <li>
+            <Band body={p.body ?? ''} />
+            <h3><a href={`/posts/${p.id}/`}>{p.data.title}</a></h3>
+            <p>{p.data.description}</p>
+            <p class="soft"><time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time>{p.data.translation && <>, <a href={`/posts/${p.data.translation}/`} lang="fa" style="text-decoration:underline">نسخهٔ فارسی</a></>}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <section id="projects">
+      <h2>Projects</h2>
+      <dl>
+        <dt><a href="https://github.com/SafaSafari/ss-cloud-scanner">ss-cloud-scanner</a></dt>
+        <dd>Finds Cloudflare IP addresses that work well on Iranian networks, with speed, VMess and VLESS tests. My most starred project.</dd>
+        <dt><a href="https://github.com/SafaSafari/jiagu_unpacker">jiagu_unpacker</a></dt>
+        <dd>Recovers the original DEX files from APKs packed with the open-source Jiagu packer.</dd>
+        <dt><a href="https://github.com/SafaSafari/bypass_libpairipcore">bypass_libpairipcore</a></dt>
+        <dd>Research notes and a script on the tamper and signature checks in libpairipcore.</dd>
+        <dt><a href="https://github.com/SafaSafari/electrodar">electrodar</a></dt>
+        <dd>Extracts WireGuard configurations from two Iranian gaming services, so their own clients are not needed.</dd>
+      </dl>
+    </section>
+  </main>
+</Base>

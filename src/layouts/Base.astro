@@ -1,0 +1,49 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/source-serif-4/wght.css';
+import '@fontsource-variable/source-serif-4/wght-italic.css';
+import '@fontsource-variable/vazirmatn/index.css';
+import '@fontsource/iosevka/400.css';
+import '../styles/global.css';
+interface Props { title: string; description: string; lang?: string; article?: boolean; alternate?: { lang: string; href: string } }
+const { title, description, lang = 'en', article = false, alternate } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+const here = (p: string) => (Astro.url.pathname === p ? 'page' : undefined);
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    {alternate && <link rel="alternate" hreflang={alternate.lang} href={new URL(alternate.href, Astro.site)} />}
+    <link rel="alternate" type="application/rss+xml" title="Safa Safari" href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@SafaSafari3" />
+  </head>
+  <body id="top">
+    <header class="site-head"><div class="wrap">
+      <a class="name" href="/">Safa Safari</a>
+      <a href="/#writing">Writing</a>
+      <a href="/#projects">Projects</a>
+      <a href="/about/" aria-current={here('/about/')}>About</a>
+    </div></header>
+    <slot />
+    <footer class="site-foot"><div class="wrap">
+      <a href="https://github.com/SafaSafari">GitHub</a>
+      <a href="https://x.com/SafaSafari3">X</a>
+      <a href="https://t.me/SafaSafari">Telegram</a>
+      <a href="https://www.linkedin.com/in/SafaSafari">LinkedIn</a>
+      <a href="mailto:SafaSafari.ss@gmail.com">Email</a>
+      <a href="/rss.xml">RSS</a>
+    </div></footer>
+  </body>
+</html>

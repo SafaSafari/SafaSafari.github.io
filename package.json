@@ -1,0 +1,20 @@
+{
+  "name": "safa.re",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/archivo": "^6.0.2",
+    "@fontsource-variable/source-serif-4": "^6.0.3",
+    "@fontsource-variable/vazirmatn": "^6.0.2",
+    "@fontsource/iosevka": "^6.0.2",
+    "astro": "^7.4.1",
+    "github-slugger": "^2.0.0"
+  }
+}

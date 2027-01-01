@@ -1,0 +1,18 @@
+---
+import { band } from './band';
+interface Props { body: string; links?: boolean; label?: string }
+const { body, links = false, label } = Astro.props;
+const runs = band(body);
+---
+{links ? (
+  <nav class="band" aria-label={label}>
+    {runs.map((r) => (
+      <a class={r.kind} style={`flex-grow:${r.weight}`} href={r.anchor ? `#${r.anchor}` : '#top'} tabindex="-1" aria-hidden="true" />
+    ))}
+    <i class="cursor" hidden />
+  </nav>
+) : (
+  <div class="band" aria-hidden="true">
+    {runs.map((r) => <span class={r.kind} style={`flex-grow:${r.weight}`} />)}
+  </div>
+)}

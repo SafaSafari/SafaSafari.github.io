@@ -1,0 +1,45 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Band from '../../lib/Band.astro';
+import { getPosts, formatDate } from '../../lib/posts';
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { title, description, date, lang, translation } = post.data;
+const { Content, headings } = await render(post);
+const fa = lang === 'fa';
+const other = fa ? 'en' : 'fa';
+---
+<Base title={`${title} | Safa Safari`} {description} {lang} article alternate={translation ? { lang: other, href: `/posts/${translation}/` } : undefined}>
+  <main dir={fa ? 'rtl' : 'ltr'}>
+    <div class="post-band"><div class="wrap"><Band body={post.body ?? ''} links label={fa ? 'نقشهٔ پست' : 'Post map'} /></div></div>
+    <article class="wrap">
+      <header class="post-head">
+        <h1>{title}</h1>
+        <time datetime={date.toISOString()}>{formatDate(date, lang)}</time>
+        {translation && <p class="soft"><a href={`/posts/${translation}/`} lang={other}>{fa ? 'Read in English' : 'نسخهٔ فارسی'}</a></p>}
+        <details class="toc"><summary>{fa ? 'فهرست' : 'Contents'}</summary>
+          <ul>{headings.filter((h) => h.depth === 2).map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+        </details>
+      </header>
+      <Content />
+    </article>
+  </main>
+</Base>
+<script>
+  const cursor = document.querySelector<HTMLElement>('.cursor');
+  const article = document.querySelector('article');
+  if (cursor && article) {
+    const move = () => {
+      const r = article.getBoundingClientRect();
+      const at = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
+      cursor.style.insetInlineStart = `calc(${at * 100}% - ${at * 3}px)`;
+    };
+    cursor.hidden = false;
+    addEventListener('scroll', move, { passive: true });
+    addEventListener('resize', move);
+    move();
+  }
+</script>
