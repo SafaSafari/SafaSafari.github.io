@@ -23,12 +23,14 @@ const here = (p: string) => (Astro.url.pathname === p ? 'page' : undefined);
     {markdown && <link rel="alternate" type="text/markdown" href={markdown} />}
     {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />}
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />
     <meta property="og:type" content={article ? 'article' : 'website'} />
-    {!article && <meta property="og:image" content={new URL('/safa.jpg', Astro.site)} />}
+    <meta property="og:image" content={new URL(article ? '/logo.jpg' : '/safa.jpg', Astro.site)} />
     <meta name="twitter:card" content={article ? 'summary' : 'summary_large_image'} />
     <meta name="twitter:site" content="@SafaSafari3" />
   </head>
