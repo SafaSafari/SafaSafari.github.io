@@ -11,7 +11,7 @@ The BIOS setup on my HP Victus 15 has very little in it. The firmware underneath
 
 This is the result: a small UEFI application that starts before the operating system and edits the settings directly. The screenshots are from a demo build running in QEMU.
 
-**A wrong value here can leave a laptop unable to boot.** Recovering may take a hardware flash programmer. The tool is for one board only, the 08A4F in the Victus 15-fa0xxx.
+**A wrong value here can leave a laptop unable to boot.** Recovering may take a hardware flash programmer, [as I know from experience](/posts/unbricking-laptop-bios-raspberry-pi-pico/). The tool is for one board only, the 08A4F in the Victus 15-fa0xxx.
 
 ## Where the settings are
 
